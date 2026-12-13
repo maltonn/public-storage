@@ -13,7 +13,7 @@
     const selectedSlots = [null, null, null];
 
     // 現在のテーブルソート設定
-    let currentSortField = null; // 'hp', 'atk', 'def', 'spa', 'spd', 'spe', 'nameJa'
+    let currentSortField = null; // 'hp', 'atk', 'def', 'spa', 'spd', 'spe', 'effectiveBst', 'durability', 'nameJa'
     let currentSortOrder = 'desc'; // 'desc' or 'asc'
 
     // 検索用統合マスターデータの構築
@@ -679,6 +679,22 @@
     }
 
     /**
+     * 実効合計種族値の計算関数
+     * 種族値の合計から、攻撃・特攻のうちの低いほうを引いた値
+     */
+    function calculateEffectiveBst(stats) {
+        if (!stats) return 0;
+        const hp = stats.hp || 0;
+        const atk = stats.atk || 0;
+        const def = stats.def || 0;
+        const spa = stats.spa || 0;
+        const spd = stats.spd || 0;
+        const spe = stats.spe || 0;
+        const total = hp + atk + def + spa + spd + spe;
+        return total - Math.min(atk, spa);
+    }
+
+    /**
      * 全探索による耐久値(E)の計算関数
      */
     function calculateDurability(stats) {
@@ -710,10 +726,13 @@
                 valB = b.nameJa || '';
                 return order === 'asc' ? valA.localeCompare(valB, 'ja') : valB.localeCompare(valA, 'ja');
             } else {
-                // 種族値または耐久値(durability)のソート
+                // 種族値、実効合計種族値、または耐久値(durability)のソート
                 if (field === 'durability') {
                     valA = calculateDurability(a.baseStats);
                     valB = calculateDurability(b.baseStats);
+                } else if (field === 'effectiveBst') {
+                    valA = calculateEffectiveBst(a.baseStats);
+                    valB = calculateEffectiveBst(b.baseStats);
                 } else {
                     valA = (a.baseStats && a.baseStats[field]) ? a.baseStats[field] : 0;
                     valB = (b.baseStats && b.baseStats[field]) ? b.baseStats[field] : 0;
@@ -733,7 +752,7 @@
         if (list.length === 0) {
             tbodyEl.innerHTML = `
                 <tr class="no-results-row">
-                    <td colspan="9">条件に合致します該当するポケモンが見つかりません。別の技または特性をお試しください。</td>
+                    <td colspan="10">条件に合致します該当するポケモンが見つかりません。別の技または特性をお試しください。</td>
                 </tr>
             `;
             return;
@@ -754,6 +773,7 @@
             }
 
             const stats = p.baseStats || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+            const effectiveBst = calculateEffectiveBst(stats);
             const durability = calculateDurability(stats);
             const hClass = (f) => (currentSortField === f ? 'highlight-stat' : '');
 
@@ -767,6 +787,7 @@
                     <td class="col-stat ${hClass('spa')}">${stats.spa}</td>
                     <td class="col-stat ${hClass('spd')}">${stats.spd}</td>
                     <td class="col-stat ${hClass('spe')}">${stats.spe}</td>
+                    <td class="col-stat ${hClass('effectiveBst')} font-medium" title="実効合計種族値">${effectiveBst}</td>
                     <td class="col-stat ${hClass('durability')} font-medium" title="両受け耐久値(E)">${durability}</td>
                 </tr>
             `;
@@ -1321,6 +1342,7 @@
             { id: 'th-spa', field: 'spa', defaultOrder: 'desc' },
             { id: 'th-spd', field: 'spd', defaultOrder: 'desc' },
             { id: 'th-spe', field: 'spe', defaultOrder: 'desc' },
+            { id: 'th-effective-bst', field: 'effectiveBst', defaultOrder: 'desc' },
             { id: 'th-durability', field: 'durability', defaultOrder: 'desc' }
         ];
 

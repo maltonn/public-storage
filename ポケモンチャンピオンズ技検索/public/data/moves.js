@@ -531,7 +531,7 @@ const movesData = [
     "basePower": 60,
     "accuracy": 100,
     "pp": 12,
-    "priority": 0,
+    "priority": -4,
     "target": "normal",
     "flags": [
       "contact",
@@ -627,7 +627,7 @@ const movesData = [
     "basePower": 120,
     "accuracy": 100,
     "pp": 8,
-    "priority": 0,
+    "priority": -3,
     "target": "normal",
     "flags": [
       "bullet",
@@ -1347,7 +1347,7 @@ const movesData = [
     "basePower": 60,
     "accuracy": 90,
     "pp": 12,
-    "priority": 0,
+    "priority": -6,
     "target": "normal",
     "flags": [
       "contact",
@@ -1625,7 +1625,7 @@ const movesData = [
     "basePower": 0,
     "accuracy": 100,
     "pp": 20,
-    "priority": 0,
+    "priority": -5,
     "target": "scripted",
     "flags": [
       "contact",
@@ -1756,7 +1756,8 @@ const movesData = [
       "contact",
       "metronome",
       "mirror",
-      "protect"
+      "protect",
+      "slicing"
     ],
     "desc": "Has a 50% chance to lower the target's Defense by 1 stage.",
     "shortDesc": "50% chance to lower the target's Defense by 1."
@@ -1954,7 +1955,8 @@ const movesData = [
       "contact",
       "metronome",
       "mirror",
-      "protect"
+      "protect",
+      "slicing"
     ],
     "desc": "Has a 50% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
     "shortDesc": "50% chance to sleep, poison, or paralyze target."
@@ -2116,7 +2118,8 @@ const movesData = [
     "flags": [
       "allyanim",
       "bypasssub",
-      "metronome"
+      "metronome",
+      "sound"
     ],
     "desc": "Raises the target's chance for a critical hit by 1 stage, or by 2 stages if the target is Dragon type. Fails if there is no ally adjacent to the user, or if the target already has this effect or the Focus Energy effect. Baton Pass can be used to transfer this effect to an ally.",
     "shortDesc": "Ally: Crit ratio +1, or +2 if ally is Dragon type."
@@ -2136,7 +2139,8 @@ const movesData = [
       "contact",
       "metronome",
       "mirror",
-      "protect"
+      "protect",
+      "slicing"
     ],
     "desc": "No additional effect.",
     "shortDesc": "No additional effect."
@@ -2230,7 +2234,7 @@ const movesData = [
     "basePower": 60,
     "accuracy": 90,
     "pp": 12,
-    "priority": 0,
+    "priority": -6,
     "target": "normal",
     "flags": [
       "contact",
@@ -3360,7 +3364,7 @@ const movesData = [
     "basePower": 150,
     "accuracy": 100,
     "pp": 20,
-    "priority": 0,
+    "priority": -3,
     "target": "normal",
     "flags": [
       "contact",
@@ -3450,8 +3454,8 @@ const movesData = [
       "mirror",
       "protect"
     ],
-    "desc": "Has a 10% chance to freeze the target. This move's type effectiveness against Water is changed to be super effective no matter what this move's type is.",
-    "shortDesc": "10% chance to freeze. Super effective on Water."
+    "desc": "This move's type effectiveness against Water is changed to be super effective no matter what this move's type is.",
+    "shortDesc": "Super effective on Water."
   },
   {
     "id": "frenzyplant",
@@ -3481,7 +3485,7 @@ const movesData = [
     "type": "Ice",
     "category": "Special",
     "basePower": 60,
-    "accuracy": 90,
+    "accuracy": 100,
     "pp": 12,
     "priority": 0,
     "target": "normal",
@@ -5304,7 +5308,7 @@ const movesData = [
     "type": "Steel",
     "category": "Status",
     "basePower": 0,
-    "accuracy": 85,
+    "accuracy": 100,
     "pp": 20,
     "priority": 0,
     "target": "normal",
@@ -5407,7 +5411,7 @@ const movesData = [
     "basePower": 0,
     "accuracy": 100,
     "pp": 20,
-    "priority": 0,
+    "priority": -5,
     "target": "scripted",
     "flags": [
       "failmefirst",
@@ -6209,23 +6213,6 @@ const movesData = [
     "shortDesc": "No additional effect."
   },
   {
-    "id": "powershift",
-    "name": "Power Shift",
-    "nameJa": "パワーシフト",
-    "type": "Normal",
-    "category": "Status",
-    "basePower": 0,
-    "accuracy": true,
-    "pp": 10,
-    "priority": 0,
-    "target": "self",
-    "flags": [
-      "snatch"
-    ],
-    "desc": "The user swaps its Attack and Defense stats, and stat stage changes remain on their respective stats. This move can be used again to swap the stats back. If the user uses Baton Pass, the replacement will have its Attack and Defense stats swapped if the effect is active. If the user has its stats recalculated by changing forme while its stats are swapped, this effect is ignored but is still active for the purposes of Baton Pass.",
-    "shortDesc": "Switches user's Attack and Defense stats."
-  },
-  {
     "id": "powersplit",
     "name": "Power Split",
     "nameJa": "パワーシェア",
@@ -6828,7 +6815,7 @@ const movesData = [
     "basePower": 0,
     "accuracy": true,
     "pp": 20,
-    "priority": 0,
+    "priority": -6,
     "target": "normal",
     "flags": [
       "allyanim",
@@ -6888,7 +6875,7 @@ const movesData = [
     "type": "Rock",
     "category": "Physical",
     "basePower": 75,
-    "accuracy": 90,
+    "accuracy": 95,
     "pp": 12,
     "priority": 0,
     "target": "allAdjacentFoes",
@@ -6897,8 +6884,8 @@ const movesData = [
       "mirror",
       "protect"
     ],
-    "desc": "Has a 30% chance to make the target flinch.",
-    "shortDesc": "30% chance to make the foe(s) flinch."
+    "desc": "Has a 20% chance to make the target flinch.",
+    "shortDesc": "20% chance to make the foe(s) flinch."
   },
   {
     "id": "rocktomb",
@@ -7180,7 +7167,7 @@ const movesData = [
     "type": "Normal",
     "category": "Status",
     "basePower": 0,
-    "accuracy": 85,
+    "accuracy": 100,
     "pp": 20,
     "priority": 0,
     "target": "normal",
@@ -7292,7 +7279,8 @@ const movesData = [
       "contact",
       "metronome",
       "mirror",
-      "protect"
+      "protect",
+      "slicing"
     ],
     "desc": "Has a higher chance for a critical hit.",
     "shortDesc": "High critical hit ratio."
@@ -7771,25 +7759,6 @@ const movesData = [
     "shortDesc": "Changes the target's type to Water."
   },
   {
-    "id": "softboiled",
-    "name": "Soft-Boiled",
-    "nameJa": "タマゴうみ",
-    "type": "Normal",
-    "category": "Status",
-    "basePower": 0,
-    "accuracy": true,
-    "pp": 5,
-    "priority": 0,
-    "target": "self",
-    "flags": [
-      "heal",
-      "metronome",
-      "snatch"
-    ],
-    "desc": "The user restores 1/2 of its maximum HP, rounded half up.",
-    "shortDesc": "Heals the user by 50% of its max HP."
-  },
-  {
     "id": "solarbeam",
     "name": "Solar Beam",
     "nameJa": "ソーラービーム",
@@ -7993,27 +7962,6 @@ const movesData = [
     "shortDesc": "More power with more uses of Stockpile."
   },
   {
-    "id": "spore",
-    "name": "Spore",
-    "nameJa": "キノコのほうし",
-    "type": "Grass",
-    "category": "Status",
-    "basePower": 0,
-    "accuracy": 100,
-    "pp": 15,
-    "priority": 0,
-    "target": "normal",
-    "flags": [
-      "metronome",
-      "mirror",
-      "powder",
-      "protect",
-      "reflectable"
-    ],
-    "desc": "Causes the target to fall asleep.",
-    "shortDesc": "Causes the target to fall asleep."
-  },
-  {
     "id": "stealthrock",
     "name": "Stealth Rock",
     "nameJa": "ステルスロック",
@@ -8077,7 +8025,7 @@ const movesData = [
     "type": "Steel",
     "category": "Physical",
     "basePower": 70,
-    "accuracy": 90,
+    "accuracy": 100,
     "pp": 20,
     "priority": 0,
     "target": "normal",
@@ -9214,7 +9162,7 @@ const movesData = [
     "basePower": 0,
     "accuracy": true,
     "pp": 8,
-    "priority": 0,
+    "priority": -7,
     "target": "all",
     "flags": [
       "metronome",
@@ -9587,7 +9535,7 @@ const movesData = [
     "basePower": 0,
     "accuracy": true,
     "pp": 20,
-    "priority": 0,
+    "priority": -6,
     "target": "normal",
     "flags": [
       "allyanim",
@@ -10064,7 +10012,7 @@ const movesData = [
     "type": "Steel",
     "category": "Special",
     "basePower": 120,
-    "accuracy": 100,
+    "accuracy": 95,
     "pp": 8,
     "priority": 0,
     "target": "allAdjacentFoes",
@@ -10072,8 +10020,8 @@ const movesData = [
       "mirror",
       "protect"
     ],
-    "desc": "Lowers the user's Special Attack by 1 stage.",
-    "shortDesc": "Lowers the user's Sp. Atk by 1. Hits foe(s)."
+    "desc": "Lowers the user's Special Attack by 2 stages.",
+    "shortDesc": "Lowers the user's Sp. Atk by 2. Hits foe(s)."
   },
   {
     "id": "metronome",
@@ -10695,5 +10643,187 @@ const movesData = [
     ],
     "desc": "Has a 30% chance to make the target flinch.",
     "shortDesc": "30% chance to make the target flinch."
+  },
+  {
+    "id": "conversion",
+    "name": "Conversion",
+    "nameJa": "テクスチャー",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "accuracy": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "self",
+    "flags": [
+      "metronome",
+      "snatch"
+    ],
+    "desc": "The user's type changes to match the original type of the move in its first move slot. Fails if the user cannot change its type, or if the type is one of the user's current types.",
+    "shortDesc": "Changes user's type to match its first move."
+  },
+  {
+    "id": "conversion2",
+    "name": "Conversion 2",
+    "nameJa": "テクスチャー２",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "accuracy": true,
+    "pp": 20,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "bypasssub",
+      "metronome"
+    ],
+    "desc": "The user's type changes to match a type that resists or is immune to the type of the last move used by the target, but not either of its current types. The determined type of the move is used rather than the original type. Fails if the target has not made a move, if the user cannot change its type, or if this move would only be able to select one of the user's current types.",
+    "shortDesc": "Changes user's type to resist target's last move."
+  },
+  {
+    "id": "crushgrip",
+    "name": "Crush Grip",
+    "nameJa": "にぎりつぶす",
+    "type": "Normal",
+    "category": "Physical",
+    "basePower": 0,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "contact",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "desc": "Power is equal to 120 × (target's current HP / target's maximum HP), rounded half down, but not less than 1.",
+    "shortDesc": "More power the more HP the target has left."
+  },
+  {
+    "id": "doodle",
+    "name": "Doodle",
+    "nameJa": "うつしえ",
+    "type": "Normal",
+    "category": "Status",
+    "basePower": 0,
+    "accuracy": 100,
+    "pp": 12,
+    "priority": 0,
+    "target": "adjacentFoe",
+    "flags": [],
+    "desc": "The user and its ally's Abilities change to match the target's Ability. Does not change Ability if the user's or its ally's is As One, Battle Bond, Comatose, Disguise, Gulp Missile, Ice Face, Multitype, Power Construct, RKS System, Schooling, Shields Down, Stance Change, Tera Shift, Zen Mode, Zero to Hero, or already matches the target. Fails if both the user and its ally's Ability already matches the target, or if the target's Ability is As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Trace, Wonder Guard, Zen Mode, or Zero to Hero.",
+    "shortDesc": "User and ally's Abilities become target's Ability."
+  },
+  {
+    "id": "dragonenergy",
+    "name": "Dragon Energy",
+    "nameJa": "ドラゴンエナジー",
+    "type": "Dragon",
+    "category": "Special",
+    "basePower": 150,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0,
+    "target": "allAdjacentFoes",
+    "flags": [
+      "mirror",
+      "protect"
+    ],
+    "desc": "Power is equal to (user's current HP × 150 / user's maximum HP), rounded down, but not less than 1.",
+    "shortDesc": "Less power as user's HP decreases. Hits foe(s)."
+  },
+  {
+    "id": "lusterpurge",
+    "name": "Luster Purge",
+    "nameJa": "ラスターパージ",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 95,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "desc": "Has a 50% chance to lower the target's Special Defense by 1 stage.",
+    "shortDesc": "50% chance to lower the target's Sp. Def by 1."
+  },
+  {
+    "id": "magmastorm",
+    "name": "Magma Storm",
+    "nameJa": "マグマストーム",
+    "type": "Fire",
+    "category": "Special",
+    "basePower": 100,
+    "accuracy": 75,
+    "pp": 8,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "desc": "Prevents the target from switching for four or five turns (seven turns if the user is holding Grip Claw). Causes damage to the target equal to 1/8 of its maximum HP (1/6 if the user is holding Binding Band), rounded down, at the end of each turn during effect. The target can still switch out if it is holding Shed Shell or uses Baton Pass, Flip Turn, Parting Shot, Shed Tail, Teleport, U-turn, or Volt Switch. The effect ends if either the user or the target leaves the field, or if the target uses Mortal Spin, Rapid Spin, or Substitute successfully. This effect is not stackable or reset by using this or another binding move.",
+    "shortDesc": "Traps and damages the target for 4-5 turns."
+  },
+  {
+    "id": "mistball",
+    "name": "Mist Ball",
+    "nameJa": "ミストボール",
+    "type": "Psychic",
+    "category": "Special",
+    "basePower": 95,
+    "accuracy": 100,
+    "pp": 8,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "bullet",
+      "metronome",
+      "mirror",
+      "protect"
+    ],
+    "desc": "Has a 50% chance to lower the target's Special Attack by 1 stage.",
+    "shortDesc": "50% chance to lower the target's Sp. Atk by 1."
+  },
+  {
+    "id": "orderup",
+    "name": "Order Up",
+    "nameJa": "いっちょうあがり",
+    "type": "Dragon",
+    "category": "Physical",
+    "basePower": 80,
+    "accuracy": 100,
+    "pp": 12,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "protect"
+    ],
+    "desc": "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect happens even if the Tatsugiri that activated the effect has since fainted.",
+    "shortDesc": "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe."
+  },
+  {
+    "id": "thundercage",
+    "name": "Thunder Cage",
+    "nameJa": "サンダープリズン",
+    "type": "Electric",
+    "category": "Special",
+    "basePower": 80,
+    "accuracy": 90,
+    "pp": 16,
+    "priority": 0,
+    "target": "normal",
+    "flags": [
+      "mirror",
+      "protect"
+    ],
+    "desc": "Prevents the target from switching for four or five turns (seven turns if the user is holding Grip Claw). Causes damage to the target equal to 1/8 of its maximum HP (1/6 if the user is holding Binding Band), rounded down, at the end of each turn during effect. The target can still switch out if it is holding Shed Shell or uses Baton Pass, Flip Turn, Parting Shot, Shed Tail, Teleport, U-turn, or Volt Switch. The effect ends if either the user or the target leaves the field, or if the target uses Mortal Spin, Rapid Spin, or Substitute successfully. This effect is not stackable or reset by using this or another binding move.",
+    "shortDesc": "Traps and damages the target for 4-5 turns."
   }
 ];
